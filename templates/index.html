@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Predictor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                        url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200') center/cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 90%;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .form-row-full {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-predict {
+            background-color: #4CAF50;
+            color: white;
+            grid-column: 1;
+        }
+
+        .btn-predict:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-reset {
+            background-color: #f44336;
+            color: white;
+            grid-column: 2;
+        }
+
+        .btn-reset:hover {
+            background-color: #da190b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.3);
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .result-box h3 {
+            color: #333;
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        .result-box .label {
+            color: #666;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .result-value {
+            color: #4CAF50;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .grade-value {
+            color: #2196F3;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Student Performance Predictor</h1>
+
+        <form id="predictionForm" action="/predict" method="post">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="attendance">Attendance</label>
+                    <input type="number" id="attendance" name="attendance" min="0" max="100" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="previous">Previous Marks</label>
+                    <input type="number" id="previous" name="previous" min="0" max="100" step="0.1" required>
+                </div>
+            </div>
+
+            <div class="form-row-full">
+                <div class="form-group">
+                    <label for="internal">Internal Marks</label>
+                    <input type="number" id="internal" name="internal" min="0" max="100" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="assignment">Assignment Marks</label>
+                    <input type="number" id="assignment" name="assignment" min="0" max="100" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label>&nbsp;</label>
+                    <div style="opacity: 0;">.</div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn-predict">Predict</button>
+                <button type="button" class="btn-reset" onclick="resetForm()">Reset Prediction</button>
+            </div>
+        </form>
+
+        {% if result %}
+        <div class="result-box show">
+            <div class="label">PREDICTION RESULT</div>
+            <h3>Result: <span class="result-value">{{ result }}</span></h3>
+            <h3>Grade: <span class="grade-value">{{ grade }}</span></h3>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function resetForm() {
+            document.getElementById('predictionForm').reset();
+            const resultBox = document.querySelector('.result-box');
+            if (resultBox) {
+                resultBox.classList.remove('show');
+            }
+        }
+
+        // Show result box on page load if there's a result
+        window.addEventListener('load', function() {
+            {% if result %}
+            const resultBox = document.querySelector('.result-box');
+            if (resultBox) {
+                resultBox.classList.add('show');
+            }
+            {% endif %}
+        });
+    </script>
+</body>
+</html>
