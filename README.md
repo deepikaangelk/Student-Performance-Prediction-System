@@ -133,39 +133,6 @@ Multiple machine learning algorithms were implemented and evaluated.
 * Interactive dashboard with visualizations
 * User-friendly web interface
 * Accurate prediction analysis using evaluation metrics
-
----
-
-# 📸 Project Screenshots
-
-## 🔹 Login Page
-
-![Login Page](screenshots/login.png)
-
----
-
-## 🔹 Dashboard Overview
-
-![Dashboard](screenshots/dashboard.png)
-
----
-
-## 🔹 Prediction Page
-
-![Prediction](screenshots/[fail prediction.png)
-
----
-
-## 🔹 Prediction Result
-
-![Result](screenshots/[pass prediction.png)
-
----
-
-## 🔹 Model Evaluation
-
-![Confusion Matrix](screenshots/confusion_matrix.png)
-
 ---
 
 # ▶️ How to Run the Project
